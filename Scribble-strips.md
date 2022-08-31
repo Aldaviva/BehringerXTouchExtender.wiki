@@ -26,9 +26,9 @@ scribbleStrip.BackgroundColor.Connect(ScribbleStripBackgroundColor.Magenta);
 
 ## Raw MIDI usage
 
-The scribble strips are controlled programmatically using MIDI system exclusive (`SysEx`) messages. 
+The scribble strips are controlled programmatically using MIDI system exclusive (SysEx) messages. 
 
-If you aren't using this library, you can create and send the SysEx events yourself.
+If you aren't using this library, you can create and send the SysEx events yourself. Feel free to refer to my [C#](https://github.com/Aldaviva/BehringerXTouchExtender/blob/fec584908110f6de0dec987b84e4312365a4bc27/BehringerXTouchExtender/TrackControls/ScribbleStrip.cs#L31) and [Kotlin implementations](https://github.com/Aldaviva/behringer-xtouch-extender/blob/8b39c869c463aa76053de8974804e2d1167e2d49/src/main/kotlin/com/aldaviva/midi/behringer/xtouch/extender/BehringerXTouchExtender.kt#L136) if you want to see how this message can be constructed programmatically.
 
 The message is always 23 bytes long, including the leading status byte and trailing end of message marker.
 
@@ -39,7 +39,7 @@ The message is always 23 bytes long, including the leading status byte and trail
 |4|`0x15`|*Constant message length, excluding status header and trailing EOM. **Not** `0x42` as documented!*|
 |5|`0x4c`|*Constant (possibly the X-Touch Extender model ID?)*|
 |6|`0x00`|Track ID in the range [0, 7], where track 0 is leftmost on the device and 7 is rightmost. Be aware that the printed legends on the device are 1-indexed, but this byte is 0-indexed.|
-|7|`0x25`|<p>Bit-packed colors. Big-endian bits are of the form `00LU0BBB`, where<ul><li>`L` is the lower text color (`0` = Light, `1` = Dark)</li><li>`U` is the upper text color (`0` = Light, `1` = Dark)</li><li>`BBB` is the background color (`0` = Black, `1` = Red, `2` = Green, `3` = Yellow, `4` = Blue, `5` = Magenta, `6` = Cyan, `7` = White) encoded as a big-endian integer</li></ul></p><p>Bit-shifting implementation: [`ScribbleStrip.WriteStateToDevice`](https://github.com/Aldaviva/BehringerXTouchExtender/blob/fec584908110f6de0dec987b84e4312365a4bc27/BehringerXTouchExtender/TrackControls/ScribbleStrip.cs#L40) <pre lang="cs">background \| (upperColor << 4) \| (lowerColor << 5)</pre></p><p>Example: dark lower text, light upper text, magenta background = `00100101` = `0x25`</p>|
+|7|`0x25`|<p>Bit-packed colors. Big-endian bits are of the form `00LU0BBB`, where<ul><li>`L` is the lower text color (`0` = Light, `1` = Dark)</li><li>`U` is the upper text color (`0` = Light, `1` = Dark)</li><li>`BBB` is the background color (`0` = Black, `1` = Red, `2` = Green, `3` = Yellow, `4` = Blue, `5` = Magenta, `6` = Cyan, `7` = White) encoded as a big-endian integer</li></ul></p><p>Bit-shifting pseudo-code: <pre lang="cs">background \| (upperColor << 4) \| (lowerColor << 5)</pre></p><p>Example: dark lower text, light upper text, magenta background = `00100101` = `0x25`</p>|
 |8–14|`0x48656c6c6f2020`|<p>Top text, encoded in 7-bit ASCII. Length is always 7 characters/bytes, padded with spaces.</p><p>Example: `Hello  ` = `0x48 0x65 0x6c 0x6c 0x6f 0x20 0x20`</p>|
 |15–21|`0x576f726c642020`|<p>Bottom text, encoded in 7-bit ASCII. Length is always 7 characters/bytes, padded with spaces.</p><p>Example: `World  ` = `0x57 0x6f 0x72 0x6c 0x64 0x20 0x20`</p>|
 |22|`0xf7`|*End of message*|
