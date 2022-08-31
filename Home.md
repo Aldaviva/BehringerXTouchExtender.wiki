@@ -1,1 +1,1 @@
-Welcome to the BehringerXTouchExtender wiki!
+- [Scribble strips](./Scribble-strips)
