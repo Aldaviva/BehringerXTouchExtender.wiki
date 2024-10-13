@@ -40,8 +40,8 @@ The message is always 23 bytes long, including the leading status byte and trail
 |---|---|---|
 |0|`0xf0`|*Normal SysEx status header*|
 |1–3|`0x002032`|*[Behringer manufacturer ID](https://electronicmusic.fandom.com/wiki/List_of_MIDI_Manufacturer_IDs#Europe)*|
-|4|`0x15`|*Constant message length, excluding status header and trailing EOM. **Not** `0x42` as documented!*|
-|5|`0x4c`|*Constant (possibly the X-Touch Extender model ID?)*|
+|4|`0x15`|*Constant device ID, `0x15` for X-Touch Extender and `0x14` for X-Touch. **Not** `0x42` as documented!*|
+|5|`0x4c`|*Constant*|
 |6|`0x00`|Track ID in the range [0, 7], where track 0 is leftmost on the device and 7 is rightmost. Be aware that the printed legends on the device are 1-indexed, but this byte is 0-indexed.|
 |7|`0x25`|<p>Bit-packed colors. Bits are of the form `00LU0BBB`, where<ul><li>`L` is the lower text color (`0` = Light, `1` = Dark)</li><li>`U` is the upper text color (`0` = Light, `1` = Dark)</li><li>`BBB` is the background color (`0` = Black, `1` = Red, `2` = Green, `3` = Yellow, `4` = Blue, `5` = Magenta, `6` = Cyan, `7` = White) encoded as a big-endian integer</li></ul></p><p>Bit-shifting pseudo-code: <pre lang="cs">background \| (upperColor << 4) \| (lowerColor << 5)</pre></p><p>Example: dark lower text, light upper text, magenta background = `00100101` = `0x25`</p>|
 |8–14|`0x48656c6c6f2020`|<p>Top text, encoded in 7-bit ASCII. The length is always 7 characters/bytes, padded with spaces (`0x20`).</p><p>Example: `Hello  ` = `0x48 0x65 0x6c 0x6c 0x6f 0x20 0x20`</p>|
